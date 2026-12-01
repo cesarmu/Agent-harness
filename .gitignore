@@ -225,3 +225,4 @@ __marimo__/
 #Others
 workspace/
 .rag_index
+.harness/
