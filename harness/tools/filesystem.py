@@ -12,7 +12,7 @@ from harness.config import WORKSPACE
 # WORKSPACE = SYSTEM_WORKSPACE
 
 # Create the workspace directory if it doesn't exist. Idempotent.
-WORKSPACE.mkdir(exist_ok=True)
+#WORKSPACE.mkdir(exist_ok=True)
 
 
 class FileSystemServiceError(RuntimeError):
