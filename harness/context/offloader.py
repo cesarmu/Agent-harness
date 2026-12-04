@@ -19,7 +19,7 @@ from harness.config import (
     OFFLOAD_THRESHOLD_TOKENS,
     OFFLOAD_HEAD_TOKENS,
     OFFLOAD_TAIL_TOKENS,
-    WORKSPACE
+    WORKSPACE,
 )
 
 # Same char-to-token approximation as the RAG chunker and the Compactor.
@@ -115,7 +115,9 @@ def maybe_offload(tool_name: str, result: str) -> str:
         offload_path.parent.mkdir(parents=True, exist_ok=True)
         offload_path.write_text(result)
     except Exception as e:
-        print(f"[offloader] Write failed: {type(e).__name__}: {e}. Passing result through.")
+        print(
+            f"[offloader] Write failed: {type(e).__name__}: {e}. Passing result through."
+        )
         return result
 
     # Step 5: user-visible notice. Same pattern as compaction —
@@ -124,7 +126,7 @@ def maybe_offload(tool_name: str, result: str) -> str:
     offloaded_tokens = total_tokens - _tokens_of(head) - _tokens_of(tail)
     print(
         f"[Offloaded {offloaded_tokens:,} tokens from {tool_name} output "
-        f"→ {relative_path}]"
+        f"-> {relative_path}]"
     )
 
     # Step 6: build the truncated string the agent will see. Marker in

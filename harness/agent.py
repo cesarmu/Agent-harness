@@ -4,7 +4,6 @@ from dotenv import load_dotenv
 from openai import OpenAI
 
 from pathlib import Path
-
 from harness.tools import registry
 
 # <---- MODIFIED (added RALPH_MAX_CONTINUATIONS, RALPH_CONTINUATION_PROMPT)
