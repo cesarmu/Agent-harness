@@ -15,7 +15,6 @@ VALID_CATEGORIES = {
     "decisions",
     "gotchas",
     "active_tasks",
-    "task_completed",
 }
 
 # Map from category identifier to the section header string in AGENTS.md.
@@ -25,7 +24,6 @@ CATEGORY_HEADERS = {
     "decisions": "## Decisions",
     "gotchas": "## Gotchas",
     "active_tasks": "## Active Tasks",
-    "task_completed": "## Tasks Completed",
 }
 
 # The single memory file for the workspace.
@@ -60,8 +58,6 @@ sessions — quirks, non-obvious dependencies, common mistakes.)
 ## Active Tasks
 (What's currently being worked on. Clear entries when work completes.)
 
-## Tasks Completed
-(Tasks that have been completed. Add entries when work completes.)
 """
 
 
