@@ -113,6 +113,7 @@ def maybe_offload(tool_name: str, result: str) -> str:
     try:
         offload_path = _make_offload_path(tool_name)
         offload_path.parent.mkdir(parents=True, exist_ok=True)
+        # print(result)
         offload_path.write_text(result)
     except Exception as e:
         print(

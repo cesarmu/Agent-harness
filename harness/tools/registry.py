@@ -5,6 +5,7 @@ from typing import Any, Callable
 from pydantic import TypeAdapter
 from harness.context.offloader import maybe_offload
 import inspect
+from langsmith import traceable
 
 
 @dataclass
@@ -68,6 +69,7 @@ class ToolRegistry:
             for t in self._tools.values()
         ]
 
+    @traceable(run_type="tool")
     def dispatch(self, name: str, arguments: dict[str, Any]) -> str:
         """Call the named tool with the given arguments. Returns its string output."""
         # Reject unknown tool names — return an error the model can read and recover from.
@@ -83,7 +85,7 @@ class ToolRegistry:
         try:
             result = self._tools[name].function(**arguments)
             result_str = str(result)
-            return maybe_offload(name, result_str) 
+            return maybe_offload(name, result_str)
         except Exception as e:
             return f"error: {type(e).__name__}: {e}"
 
